@@ -17,7 +17,11 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .fringe{height:14px;background:repeating-linear-gradient(90deg,var(--coral) 0 28px,#f6c453 28px 56px,var(--teal) 56px 84px,#7bc47f 84px 112px)}
 header{position:sticky;top:0;background:rgba(253,246,236,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eadfcd;z-index:10}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;flex-wrap:wrap}
+.lang-toggle{display:flex;border:2px solid var(--teal-d);border-radius:999px;overflow:hidden;background:#fff;flex-shrink:0}
+.lang-toggle button{appearance:none;border:0;background:transparent;color:var(--teal-d);font:inherit;font-weight:800;font-size:.95rem;padding:8px 16px;cursor:pointer;line-height:1}
+.lang-toggle button.active{background:var(--teal-d);color:#fff}
+.lang-toggle button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .brand{font-weight:800;font-size:1.05rem;color:var(--teal-d);text-decoration:none}
 .brand span{color:var(--coral-d)}
 .navlinks{display:none;gap:18px}
@@ -69,96 +73,144 @@ footer a{color:#fff;font-weight:700}
 <header><div class="wrap"><nav>
 <a class="brand" href="#">Rompe <span>Piñatas</span></a>
 <div class="navlinks">
-<a href="#galeria">Galería</a><a href="#precios">Precios</a><a href="#como-pedir">Cómo pedir</a><a href="#faq">FAQ</a>
+<a href="#galeria" data-i18n="nav_gallery">Galería</a><a href="#precios" data-i18n="nav_prices">Precios</a><a href="#como-pedir" data-i18n="nav_order">Cómo pedir</a><a href="#faq" data-i18n="nav_faq">FAQ</a>
 </div>
-<a class="btn small" href="https://www.instagram.com/rompepinatasmiami/">Pide la tuya por DM</a>
+<div class="lang-toggle" role="group" aria-label="Idioma / Language"><button type="button" id="lang-es" class="active" aria-pressed="true">ES</button><button type="button" id="lang-en" aria-pressed="false">EN</button></div>
+<a class="btn small" href="https://www.instagram.com/rompepinatasmiami/" data-i18n="nav_dm">Pide la tuya por DM</a>
 </nav></div></header>
 
 <main class="wrap">
 <div class="hero">
 <img src="images/logo.jpg" alt="Rompe Piñatas — piñatas hechas a mano en Miami" width="900" height="900">
-<h1>Piñatas personalizadas hechas a mano en Miami</h1>
-<p>Diseños únicos, colores vibrantes y el toque mágico para tu celebración. Cada piñata se hace desde cero, a tu tema: cumpleaños, baby showers y cualquier celebración.</p>
-<a class="btn" href="https://www.instagram.com/rompepinatasmiami/">Pide la tuya por DM → @rompepinatasmiami</a>
-<p class="lead-note">Ordena con 2–3 semanas de anticipación.</p>
+<h1 data-i18n="hero_h1">Piñatas personalizadas hechas a mano en Miami</h1>
+<p data-i18n="hero_p">Diseños únicos, colores vibrantes y el toque mágico para tu celebración. Cada piñata se hace desde cero, a tu tema: cumpleaños, baby showers y cualquier celebración.</p>
+<a class="btn" href="https://www.instagram.com/rompepinatasmiami/" data-i18n="hero_btn">Pide la tuya por DM → @rompepinatasmiami</a>
+<p class="lead-note" data-i18n="hero_lead">Ordena con 2–3 semanas de anticipación.</p>
 </div>
 
 <section id="galeria">
-<h2>Nuestro trabajo</h2>
-<p class="sub">Cada pieza es única: estructura de cartón, papel maché, flecos de papel cortados a mano y los detalles de tus personajes favoritos. Mira las fotos en Instagram:</p>
+<h2 data-i18n="gallery_h2">Nuestro trabajo</h2>
+<p class="sub" data-i18n="gallery_sub">Cada pieza es única: estructura de cartón, papel maché, flecos de papel cortados a mano y los detalles de tus personajes favoritos. Mira las fotos en Instagram:</p>
 <div class="gallery">
-<a class="gcard" href="https://www.instagram.com/p/DgvQr-oE9ps/"><span class="emoji">🛻</span><b>Tow Mater — Cars</b><small>Ver foto en Instagram →</small></a>
-<a class="gcard" href="https://www.instagram.com/p/DgvQctkTIZ9/"><span class="emoji">🏎️</span><b>Lightning McQueen — Cars</b><small>Ver foto en Instagram →</small></a>
-<a class="gcard" href="https://www.instagram.com/p/DgvQJ7UzOZ3/"><span class="emoji">👑</span><b>Princesa</b><small>Ver foto en Instagram →</small></a>
-<a class="gcard" href="https://www.instagram.com/p/DgvP4l0TJDS/"><span class="emoji">🦊</span><b>Eevee — Pokémon</b><small>Ver foto en Instagram →</small></a>
-<a class="gcard" href="https://www.instagram.com/p/DgvP0MWE6hf/"><span class="emoji">💐</span><b>Regalos Día de Madres</b><small>Ver foto en Instagram →</small></a>
-<a class="gcard" href="https://www.instagram.com/rompepinatasmiami/"><span class="emoji">🪅</span><b>Más en @rompepinatasmiami</b><small>Ver perfil completo →</small></a>
+<a class="gcard" href="https://www.instagram.com/p/DgvQr-oE9ps/"><span class="emoji">🛻</span><b>Tow Mater — Cars</b><small data-i18n="g_photo">Ver foto en Instagram →</small></a>
+<a class="gcard" href="https://www.instagram.com/p/DgvQctkTIZ9/"><span class="emoji">🏎️</span><b>Lightning McQueen — Cars</b><small data-i18n="g_photo">Ver foto en Instagram →</small></a>
+<a class="gcard" href="https://www.instagram.com/p/DgvQJ7UzOZ3/"><span class="emoji">👑</span><b data-i18n="g_princess">Princesa</b><small data-i18n="g_photo">Ver foto en Instagram →</small></a>
+<a class="gcard" href="https://www.instagram.com/p/DgvP4l0TJDS/"><span class="emoji">🦊</span><b>Eevee — Pokémon</b><small data-i18n="g_photo">Ver foto en Instagram →</small></a>
+<a class="gcard" href="https://www.instagram.com/p/DgvP0MWE6hf/"><span class="emoji">💐</span><b data-i18n="g_mothers">Regalos Día de Madres</b><small data-i18n="g_photo">Ver foto en Instagram →</small></a>
+<a class="gcard" href="https://www.instagram.com/rompepinatasmiami/"><span class="emoji">🪅</span><b data-i18n="g_more">Más en @rompepinatasmiami</b><small data-i18n="g_profile">Ver perfil completo →</small></a>
 </div>
 </section>
 
 <section id="precios">
-<h2>Tamaños y precios</h2>
-<p class="sub">Precios iniciales según el tamaño. El precio final depende del tamaño y del nivel de detalle.</p>
+<h2 data-i18n="prices_h2">Tamaños y precios</h2>
+<p class="sub" data-i18n="prices_sub">Precios iniciales según el tamaño. El precio final depende del tamaño y del nivel de detalle.</p>
 <div class="prices">
-<div class="pcard"><h3>Pequeña</h3><p class="size">aprox. 15–18 pulgadas</p><p class="price"><small>desde</small>$85</p></div>
-<div class="pcard"><h3>Mediana</h3><p class="size">aprox. 20–24 pulgadas</p><p class="price"><small>desde</small>$125</p></div>
-<div class="pcard"><h3>Grande</h3><p class="size">aprox. 28–30 pulgadas</p><p class="price"><small>desde</small>$185</p></div>
-<div class="pcard"><h3>Extra grande / 3D escultural</h3><p class="size">32 pulgadas o más</p><p class="price"><small>desde</small>$250</p></div>
+<div class="pcard"><h3 data-i18n="size_small">Pequeña</h3><p class="size" data-i18n="size_small_in">aprox. 15–18 pulgadas</p><p class="price"><small data-i18n="from">desde</small>$85</p></div>
+<div class="pcard"><h3 data-i18n="size_medium">Mediana</h3><p class="size" data-i18n="size_medium_in">aprox. 20–24 pulgadas</p><p class="price"><small data-i18n="from">desde</small>$125</p></div>
+<div class="pcard"><h3 data-i18n="size_large">Grande</h3><p class="size" data-i18n="size_large_in">aprox. 28–30 pulgadas</p><p class="price"><small data-i18n="from">desde</small>$185</p></div>
+<div class="pcard"><h3 data-i18n="size_xl">Extra grande / 3D escultural</h3><p class="size" data-i18n="size_xl_in">32 pulgadas o más</p><p class="price"><small data-i18n="from">desde</small>$250</p></div>
 </div>
-<p class="note">Cada piñata incluye el tema o personaje que elijas, personalizada con el nombre, la edad y los colores de tu fiesta. Los personajes complejos, las figuras adicionales y los diseños con mucho detalle se cotizan aparte.</p>
-<p class="note"><b>Piezas grandes en 3D</b> (por ejemplo, vehículos): <b>$200–$250 por pieza</b>. <b>Par a juego</b> (dos piezas): <b>$400–$500</b>.</p>
-<div class="center"><a class="btn" href="https://www.instagram.com/rompepinatasmiami/">Cotiza la tuya por DM</a></div>
+<p class="note" data-i18n="prices_note1">Cada piñata incluye el tema o personaje que elijas, personalizada con el nombre, la edad y los colores de tu fiesta. Los personajes complejos, las figuras adicionales y los diseños con mucho detalle se cotizan aparte.</p>
+<p class="note" data-i18n="prices_note2"><b>Piezas grandes en 3D</b> (por ejemplo, vehículos): <b>$200–$250 por pieza</b>. <b>Par a juego</b> (dos piezas): <b>$400–$500</b>.</p>
+<div class="center"><a class="btn" href="https://www.instagram.com/rompepinatasmiami/" data-i18n="prices_btn">Cotiza la tuya por DM</a></div>
 </section>
 
 <section id="como-pedir">
-<h2>Cómo pedir</h2>
-<p class="sub">Cuatro pasos simples:</p>
+<h2 data-i18n="order_h2">Cómo pedir</h2>
+<p class="sub" data-i18n="order_sub">Cuatro pasos simples:</p>
 <div class="steps">
-<div class="step"><span class="n">1</span><b>Escríbenos por DM</b> en Instagram (@rompepinatasmiami) con el tema, el tamaño y la fecha de tu evento.</div>
-<div class="step"><span class="n">2</span><b>Confirmamos contigo</b> la fecha, el diseño y el precio final.</div>
-<div class="step"><span class="n">3</span><b>Reservas tu fecha</b> con un depósito del 50% (Zelle, Venmo o Cash App). Sin depósito no se aparta la fecha ni comienza la producción.</div>
-<div class="step"><span class="n">4</span><b>El saldo se paga al entregar</b> tu piñata.</div>
+<div class="step"><span class="n">1</span><span data-i18n="step1"><b>Escríbenos por DM</b> en Instagram (@rompepinatasmiami) con el tema, el tamaño y la fecha de tu evento.</span></div>
+<div class="step"><span class="n">2</span><span data-i18n="step2"><b>Confirmamos contigo</b> la fecha, el diseño y el precio final.</span></div>
+<div class="step"><span class="n">3</span><span data-i18n="step3"><b>Reservas tu fecha</b> con un depósito del 50% (Zelle, Venmo o Cash App). Sin depósito no se aparta la fecha ni comienza la producción.</span></div>
+<div class="step"><span class="n">4</span><span data-i18n="step4"><b>El saldo se paga al entregar</b> tu piñata.</span></div>
 </div>
-<div class="center"><a class="btn" href="https://www.instagram.com/rompepinatasmiami/">Empezar mi pedido por DM</a></div>
+<div class="center"><a class="btn" href="https://www.instagram.com/rompepinatasmiami/" data-i18n="order_btn">Empezar mi pedido por DM</a></div>
 </section>
 
 <section id="politicas">
-<h2>Tiempos y entrega</h2>
+<h2 data-i18n="policies_h2">Tiempos y entrega</h2>
 <div class="policies">
-<div class="policy"><b>Anticipación:</b> pide tu piñata con <b>2–3 semanas</b> de anticipación.</div>
-<div class="policy"><b>¿Urgencia?</b> Si la necesitas en <b>menos de 7 días</b>, el cargo por urgencia es de <b>+$30</b>, sujeto a disponibilidad.</div>
-<div class="policy"><b>Depósito:</b> el depósito del <b>50% no es reembolsable</b> — cubre los materiales y el tiempo de producción de tu pieza. Una vez que comienza la producción, no hay reembolsos.</div>
-<div class="policy"><b>Recogida:</b> recogida local en Miami, <b>gratis</b>.</div>
-<div class="policy"><b>Entrega:</b> entrega local disponible; el costo depende de la distancia.</div>
+<div class="policy" data-i18n="policy_lead"><b>Anticipación:</b> pide tu piñata con <b>2–3 semanas</b> de anticipación.</div>
+<div class="policy" data-i18n="policy_rush"><b>¿Urgencia?</b> Si la necesitas en <b>menos de 7 días</b>, el cargo por urgencia es de <b>+$30</b>, sujeto a disponibilidad.</div>
+<div class="policy" data-i18n="policy_deposit"><b>Depósito:</b> el depósito del <b>50% no es reembolsable</b> — cubre los materiales y el tiempo de producción de tu pieza. Una vez que comienza la producción, no hay reembolsos.</div>
+<div class="policy" data-i18n="policy_pickup"><b>Recogida:</b> recogida local en Miami, <b>gratis</b>.</div>
+<div class="policy" data-i18n="policy_delivery"><b>Entrega:</b> entrega local disponible; el costo depende de la distancia.</div>
 </div>
 </section>
 
 <section id="faq">
-<h2>Preguntas frecuentes</h2>
+<h2 data-i18n="faq_h2">Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Con cuánta anticipación debo pedir?</summary><p>Con 2–3 semanas. Si tu fecha está a menos de 7 días, puede aplicar un cargo por urgencia de +$30, sujeto a disponibilidad.</p></details>
-<details><summary>¿Cómo reservo mi fecha?</summary><p>Con un depósito del 50% por Zelle, Venmo o Cash App. Sin depósito, la fecha no queda apartada y la producción no comienza.</p></details>
-<details><summary>¿El depósito es reembolsable?</summary><p>No. El depósito cubre los materiales y el tiempo de producción de tu pieza; una vez que comienza la producción, no hay reembolsos.</p></details>
-<details><summary>¿El precio incluye mi personaje y los colores de mi fiesta?</summary><p>Sí. Cada piñata incluye el tema o personaje que elijas, personalizada con el nombre, la edad y los colores de tu fiesta. Los diseños muy complejos o con figuras adicionales se cotizan aparte.</p></details>
-<details><summary>¿Puedo pedir dos piñatas a juego?</summary><p>Sí — por ejemplo, una pareja de vehículos en 3D. Las piezas grandes en 3D cuestan $200–$250 cada una; el par a juego, $400–$500.</p></details>
-<details><summary>¿Hacen entregas?</summary><p>La recogida local en Miami es gratis. La entrega local está disponible y el costo depende de la distancia.</p></details>
-<details><summary>¿Cómo empiezo mi pedido?</summary><p>Por mensaje directo en Instagram: <b>@rompepinatasmiami</b>. Cuéntanos el tema, el tamaño y la fecha de tu evento.</p></details>
+<details><summary data-i18n="faq_q1">¿Con cuánta anticipación debo pedir?</summary><p data-i18n="faq_a1">Con 2–3 semanas. Si tu fecha está a menos de 7 días, puede aplicar un cargo por urgencia de +$30, sujeto a disponibilidad.</p></details>
+<details><summary data-i18n="faq_q2">¿Cómo reservo mi fecha?</summary><p data-i18n="faq_a2">Con un depósito del 50% por Zelle, Venmo o Cash App. Sin depósito, la fecha no queda apartada y la producción no comienza.</p></details>
+<details><summary data-i18n="faq_q3">¿El depósito es reembolsable?</summary><p data-i18n="faq_a3">No. El depósito cubre los materiales y el tiempo de producción de tu pieza; una vez que comienza la producción, no hay reembolsos.</p></details>
+<details><summary data-i18n="faq_q4">¿El precio incluye mi personaje y los colores de mi fiesta?</summary><p data-i18n="faq_a4">Sí. Cada piñata incluye el tema o personaje que elijas, personalizada con el nombre, la edad y los colores de tu fiesta. Los diseños muy complejos o con figuras adicionales se cotizan aparte.</p></details>
+<details><summary data-i18n="faq_q5">¿Puedo pedir dos piñatas a juego?</summary><p data-i18n="faq_a5">Sí — por ejemplo, una pareja de vehículos en 3D. Las piezas grandes en 3D cuestan $200–$250 cada una; el par a juego, $400–$500.</p></details>
+<details><summary data-i18n="faq_q6">¿Hacen entregas?</summary><p data-i18n="faq_a6">La recogida local en Miami es gratis. La entrega local está disponible y el costo depende de la distancia.</p></details>
+<details><summary data-i18n="faq_q7">¿Cómo empiezo mi pedido?</summary><p data-i18n="faq_a7">Por mensaje directo en Instagram: <b>@rompepinatasmiami</b>. Cuéntanos el tema, el tamaño y la fecha de tu evento.</p></details>
 </div>
 </section>
 
 <section class="contact" id="contacto">
-<h2>¿Lista para tu piñata? 🪅</h2>
-<p class="sub">Escríbenos por Instagram y cuéntanos tu idea:</p>
-<a class="btn" href="https://www.instagram.com/rompepinatasmiami/">@rompepinatasmiami — Enviar DM</a>
-<p class="note">Pedidos por DM · Miami · Ordena con 2–3 semanas de anticipación</p>
-<p class="note">¡Gracias por apoyar un negocio hecho a mano!</p>
+<h2 data-i18n="contact_h2">¿Lista para tu piñata? 🪅</h2>
+<p class="sub" data-i18n="contact_sub">Escríbenos por Instagram y cuéntanos tu idea:</p>
+<a class="btn" href="https://www.instagram.com/rompepinatasmiami/" data-i18n="contact_btn">@rompepinatasmiami — Enviar DM</a>
+<p class="note" data-i18n="contact_note1">Pedidos por DM · Miami · Ordena con 2–3 semanas de anticipación</p>
+<p class="note" data-i18n="contact_note2">¡Gracias por apoyar un negocio hecho a mano!</p>
 </section>
 </main>
 
 <footer>
-Rompe Piñatas · Piñatas hechas a mano · Miami<br>
-Pedidos por DM: <a href="https://www.instagram.com/rompepinatasmiami/">@rompepinatasmiami</a>
+<span data-i18n="footer_line">Rompe Piñatas · Piñatas hechas a mano · Miami</span><br>
+<span data-i18n="footer_orders">Pedidos por DM:</span> <a href="https://www.instagram.com/rompepinatasmiami/">@rompepinatasmiami</a>
 </footer>
 <div class="fringe"></div>
+
+<script>
+(function(){
+  var EN = {"nav_gallery": "Gallery", "nav_prices": "Prices", "nav_order": "How to order", "nav_faq": "FAQ", "nav_dm": "Order yours by DM", "hero_h1": "Custom handmade piñatas in Miami", "hero_p": "Unique designs, vibrant colors, and that magical touch for your celebration. Every piñata is made from scratch, in your theme: birthdays, baby showers, and any celebration.", "hero_btn": "Order yours by DM → @rompepinatasmiami", "hero_lead": "Order 2–3 weeks ahead.", "gallery_h2": "Our work", "gallery_sub": "Every piece is one of a kind: cardboard structure, papier-mâché, hand-cut paper fringe, and the details of your favorite characters. See the photos on Instagram:", "g_princess": "Princess", "g_mothers": "Mother's Day Gifts", "g_more": "More at @rompepinatasmiami", "g_profile": "See full profile →", "g_photo": "See photo on Instagram →", "prices_h2": "Sizes and prices", "prices_sub": "Starting prices by size. The final price depends on size and level of detail.", "size_small": "Small", "size_small_in": "approx. 15–18 inches", "size_medium": "Medium", "size_medium_in": "approx. 20–24 inches", "size_large": "Large", "size_large_in": "approx. 28–30 inches", "size_xl": "Extra large / sculptural 3D", "size_xl_in": "32 inches or more", "from": "from", "prices_note1": "Every piñata includes the theme or character you choose, personalized with the name, age, and colors of your party. Complex characters, extra figures, and highly detailed designs are quoted separately.", "prices_note2": "<b>Large 3D pieces</b> (for example, vehicles): <b>$200–$250 per piece</b>. <b>Matching pair</b> (two pieces): <b>$400–$500</b>.", "prices_btn": "Get a quote by DM", "order_h2": "How to order", "order_sub": "Four simple steps:", "step1": "<b>Message us by DM</b> on Instagram (@rompepinatasmiami) with your theme, size, and event date.", "step2": "<b>We confirm with you</b> the date, design, and final price.", "step3": "<b>Reserve your date</b> with a 50% deposit (Zelle, Venmo, or Cash App). Without a deposit, the date is not held and production does not begin.", "step4": "<b>The balance is paid on delivery</b> of your piñata.", "order_btn": "Start my order by DM", "policies_h2": "Timing and delivery", "policy_lead": "<b>Lead time:</b> order your piñata <b>2–3 weeks</b> ahead.", "policy_rush": "<b>In a rush?</b> If you need it in <b>less than 7 days</b>, the rush fee is <b>+$30</b>, subject to availability.", "policy_deposit": "<b>Deposit:</b> the <b>50% deposit is non-refundable</b> — it covers the materials and production time for your piece. Once production begins, there are no refunds.", "policy_pickup": "<b>Pickup:</b> local pickup in Miami, <b>free</b>.", "policy_delivery": "<b>Delivery:</b> local delivery available; cost depends on distance.", "faq_h2": "Frequently asked questions", "faq_q1": "How far ahead should I order?", "faq_a1": "2–3 weeks ahead. If your date is less than 7 days away, a +$30 rush fee may apply, subject to availability.", "faq_q2": "How do I reserve my date?", "faq_a2": "With a 50% deposit via Zelle, Venmo, or Cash App. Without a deposit, the date is not held and production does not begin.", "faq_q3": "Is the deposit refundable?", "faq_a3": "No. The deposit covers the materials and production time for your piece; once production begins, there are no refunds.", "faq_q4": "Does the price include my character and my party colors?", "faq_a4": "Yes. Every piñata includes the theme or character you choose, personalized with the name, age, and colors of your party. Very complex designs or extra figures are quoted separately.", "faq_q5": "Can I order two matching piñatas?", "faq_a5": "Yes — for example, a pair of 3D vehicles. Large 3D pieces cost $200–$250 each; a matching pair is $400–$500.", "faq_q6": "Do you deliver?", "faq_a6": "Local pickup in Miami is free. Local delivery is available and cost depends on distance.", "faq_q7": "How do I start my order?", "faq_a7": "By direct message on Instagram: <b>@rompepinatasmiami</b>. Tell us your theme, size, and event date.", "contact_h2": "Ready for your piñata? 🪅", "contact_sub": "Message us on Instagram and tell us your idea:", "contact_btn": "@rompepinatasmiami — Send a DM", "contact_note1": "Orders by DM · Miami · Order 2–3 weeks ahead", "contact_note2": "Thank you for supporting a handmade business!", "footer_line": "Rompe Piñatas · Handmade piñatas · Miami", "footer_orders": "Orders by DM:"};
+  var ES = {};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if(!(k in ES)) ES[k] = el.innerHTML;
+  });
+  var titles = {
+    es: 'Rompe Piñatas | Piñatas personalizadas hechas a mano en Miami',
+    en: 'Rompe Piñatas | Custom Handmade Piñatas in Miami'
+  };
+  var descriptions = {
+    es: 'Piñatas personalizadas hechas a mano en Miami. Diseños únicos, colores vibrantes y el toque mágico para tu celebración. Pide la tuya por DM en Instagram @rompepinatasmiami.',
+    en: 'Custom handmade piñatas in Miami. Unique designs, vibrant colors, and that magical touch for your celebration. Order yours by DM on Instagram @rompepinatasmiami.'
+  };
+  var alt = {
+    es: 'Rompe Piñatas — piñatas hechas a mano en Miami',
+    en: 'Rompe Piñatas — handmade piñatas in Miami'
+  };
+  function setLang(lang){
+    if(lang !== 'en') lang = 'es';
+    var dict = lang === 'en' ? EN : ES;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if(dict[k]) el.innerHTML = dict[k];
+    });
+    document.documentElement.lang = lang;
+    document.title = titles[lang];
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute('content', descriptions[lang]);
+    var img = document.querySelector('.hero img');
+    if(img) img.setAttribute('alt', alt[lang]);
+    ['es','en'].forEach(function(l){
+      var b = document.getElementById('lang-' + l);
+      if(b){ b.classList.toggle('active', l === lang); b.setAttribute('aria-pressed', l === lang ? 'true' : 'false'); }
+    });
+    try { localStorage.setItem('rompe-lang', lang); } catch(e) {}
+  }
+  document.getElementById('lang-es').addEventListener('click', function(){ setLang('es'); });
+  document.getElementById('lang-en').addEventListener('click', function(){ setLang('en'); });
+  var saved = null;
+  try { saved = localStorage.getItem('rompe-lang'); } catch(e) {}
+  setLang(saved === 'en' ? 'en' : 'es');
+})();
+</script>
 </body>
 </html>
